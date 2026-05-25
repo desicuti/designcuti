@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESIgnCUTI | Portfolio Creativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLORES --- */
+        :root {
+            --azul-oscuro: #0a1f44;
+            --texto-oscuro: #2b2b2b;
+            --blanco-puro: #ffffff;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+            /* Simulación del fondo con texturas de acuarela usando degradados suaves */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 182, 193, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(135, 206, 250, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 218, 185, 0.4) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(221, 160, 221, 0.4) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- HEADER Y HERO SECTION --- */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+        }
+
+        .logo-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--azul-oscuro);
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .logo-title span {
+            color: #1e3d75; /* Variación para resaltar CUTI si se desea */
+        }
+
+        .subtagline {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--blanco-puro);
+            color: var(--azul-oscuro);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px var(--sombra);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        /* --- GRID DEL PORTFOLIO --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 15fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .portfolio-card {
+            background: var(--blanco-puro);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--sombra);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Marcador de posición para tus imágenes reales */
+        .card-image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #a0aec0;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Colores de fallback creativos para el portfolio mientras pones tus imágenes */
+        .bg-diseno { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .bg-ilustracion { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+        .bg-video { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #718096;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+
+        /* --- SECCIÓN CONTACTO / FOOTER --- */
+        footer {
+            margin-top: 80px;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--azul-oscuro);
+            color: var(--blanco-puro);
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+
+        footer h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .contact-info a {
+            color: #f6d365;
+            text-decoration: none;
+            font-weight: 700;
+            transition: opacity 0.2s;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .logo-title { font-size: 2.5rem; }
+            .hero-badge { font-size: 1rem; padding: 10px 20px; }
+            .subtagline { font-size: 0.95rem; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 class="logo-title">DESIgnCUTI</h1>
+            <p class="subtagline">Diseño & Eventos | Ilustración | Vídeo | Canciones Propias & IA</p>
+            <div class="hero-badge">Donde las ideas se hacen realidad</div>
+        </header>
+
+        <main class="portfolio-grid">
+            
+            <div class="portfolio-card">
+                <div class="card-image-placeholder bg-diseno">
+                    <span>✨ Branding & Papelería</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Diseño & Eventos</div>
+                    <h3 class="card-title">Identidad Visual Premium</h3>
+                    <p class="card-text">Diseño de tarjetas de visita corporativas, invitaciones exclusivas para bodas y eventos especiales que dejan huella.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image-placeholder bg-ilustracion">
+                    <span>🎨 Arte Digital</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Ilustración</div>
+                    <h3 class="card-title">Ilustración con Personalidad</h3>
+                    <p class="card-text">Creación de avatares, assets vectoriales personalizados y composiciones digitales llenas de color y dinamismo.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image-placeholder bg-video">
+                    <span>🎬 Audiovisual & Música</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Vídeo & Canciones propias</div>
+                    <h3 class="card-title">Edición Dinámica e IA</h3>
+                    <p class="card-text">Vídeos diseñados para romper el scroll en TikTok/Instagram combinados con producción musical propia apoyada en Inteligencia Artificial.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <h2>¡Hablemos de tu próximo proyecto! 👋</h2>
+        <p class="contact-info">
+            📨 Escríbeme a: <a href="mailto:contacto@desicuti.info">contacto@desicuti.info</a>
+        </p>
+        <p class="copyright">&copy; 2026 DESIgnCUTI. Todos los derechos reservados. Creado con pasión y creatividad.</p>
+    </footer>
+
+</body>
+</html>
